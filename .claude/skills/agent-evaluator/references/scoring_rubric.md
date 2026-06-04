@@ -41,14 +41,40 @@ When filling the coverage table, use:
 - **High** — ≥80% of practices in that category present.
 - **Medium** — 40–80% present.
 - **Low** — <40% present.
-- **N/A** — handled outside the agent layer (platform feature, ops process, off-platform evaluation). When you mark N/A, **say where** in the notes column ("EliteA platform", "client-side sandbox review", etc.). Don't use N/A to hide gaps.
+- **N/A** — handled outside the agent layer (platform feature, ops process, off-platform evaluation), **or structurally impossible for this agent's scope** (see the discipline test below). When you mark N/A, **say where / why** in the notes column ("EliteA platform", "client-side sandbox review", "single-action writer — no decomposition surface"). Don't use N/A to hide gaps.
+
+## Per-agent level when practices are N/A (scope-capped scoring)
+
+Narrow utilities (a single-action writer, a deterministic parser) genuinely cannot exercise some L2/L3-defining practices — decomposition, persistent cross-session memory, self-consistency, multi-turn degradation. Score them with this rule so the same input always yields the same level, and so a level badge never claims more agentic surface than the agent has.
+
+**Step 1 — Discipline what counts as N/A.** A practice is N/A *only if it is structurally impossible for this agent's scope* — not merely absent. Apply the test:
+
+> "Could a well-built version of **this** agent, without expanding its scope, implement this practice?"
+> — **No** → N/A (note the reason). — **Yes but it's missing** → **gap**, not N/A.
+
+Example: a deterministic XLSX→CSV parser genuinely can't use cross-session memory → N/A. But it *could* emit an uncertainty signal on a malformed row → if absent, that's a **gap**.
+
+**Step 2 — Compute the level with the majority test.** The per-agent level is the highest level where:
+
+- (a) **all *applicable* practices** at that level and every level below are met, **and**
+- (b) **N/A practices at that level do not exceed half** of that level's defining practices.
+
+If (a) holds but (b) fails (N/A > half of the level's practices), the agent is **capped one level below** and labelled `(scope-capped)`.
+
+**Step 3 — Always show the denominator.** For any capped or N/A-bearing agent, print the math so the reader can audit the level instead of trusting it, e.g. `L2: 3 applicable, all met; 4 N/A by scope → capped at L1+ (scope-capped)`.
+
+The **same N/A call drives both** the coverage-table badge and this level math — don't mark a practice N/A in one place and a gap in the other.
 
 ## Suite-level rollup
 
-The suite level is **not the average** — it's the level at which the *anchor* agents (the ones doing the load-bearing work) sit, tempered by how many sibling agents drag below. Rules of thumb:
+The suite level is **not the average**. The rollup method is a **confirmed clarifying question, not an assumption** — ask the user (anchor prefilled as default) and record the chosen policy in the executive summary. Two valid policies:
+
+**Anchor (default).** The suite sits at the level of the *anchor* agents (the ones doing the load-bearing work), tempered by how many siblings drag below:
 
 - All agents at L2+ → suite = L2.
 - Anchors at L2, support agents at L1 → suite sits "between L1 and L2"; quote the anchor agents by name.
 - Any anchor agent at L0 → suite = L0 regardless of others.
 
-State the rollup logic in the executive summary so a reader can sanity-check it.
+**Equal-weight.** Use when the agents are co-equal peers with no load-bearing orchestrator (and the user confirms it). Every agent counts the same; the suite verdict reflects the common/median level across the set, with no anchor privileging. State explicitly that equal-weighting was requested.
+
+Whichever policy is used, **state it in the executive summary** (e.g. "rollup: equal-weight per user instruction — all six skills counted equally" or "rollup: anchored at L2 by `orchestrator`, `req_validator`") so a reader can sanity-check it. Never switch policies silently between runs.

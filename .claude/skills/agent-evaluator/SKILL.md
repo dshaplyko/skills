@@ -51,7 +51,7 @@ Read `references/clarifying_questions.md` for the full list, but at minimum conf
 - **Evaluation framework** (Cat. 3) — is there an eval suite? Where? How rigorous?
 - **Observability** (Cat. 8) — does the platform emit traces, latency, token telemetry?
 - **Compliance bits of safety** (Cat. 9) — named-user runs, audit retention, red-team cadence.
-- **Anchor agents** — if the suite is large, which agents are load-bearing? (Drives the executive-summary rollup.)
+- **Rollup policy** — always confirm this; it is the #1 cause of two reports of the same suite disagreeing. Ask whether to roll up by **anchor** (which agents are load-bearing? — prefill this default) or **equal-weight** (co-equal peers, no orchestrator). Record the answer and echo it in the executive summary.
 - **Out-of-scope categories** — anything the user explicitly wants marked N/A.
 
 Use the `AskUserQuestion` tool. Group related items into one prompt. Prefill the most likely answer as the first option. Do not ask questions whose answers the user already volunteered earlier in the conversation.
@@ -63,12 +63,12 @@ For each agent file, work through the rubric:
 1. **Read the spec end to end.** Note every section header, every numbered capability, every rule.
 2. **Tag strengths** — concrete instructions that satisfy a specific practice. Example: "Mandatory post-write verification (re-reads created item)" → Cat. 4 hallucination prevention + Cat. 9 safety.
 3. **Tag gaps** — practices the rubric calls for at the level you're considering, that are *absent* from the spec. Don't infer presence.
-4. **Pick a level** — the highest level whose criteria the agent fully meets. If it sits between (most of L2 satisfied, one or two L2 items missing), record `L1+` rather than over-claim L2. The honesty makes the recommendations land.
+4. **Pick a level** — the highest level whose criteria the agent fully meets. If it sits between (most of L2 satisfied, one or two L2 items missing), record `L1+` rather than over-claim L2. The honesty makes the recommendations land. For **narrow-scope agents** (single-action writers, deterministic parsers), apply the **scope-capped scoring rule** in `scoring_rubric.md` — run the N/A discipline test, then the majority test, and show the denominator (e.g. `L2: 3 applicable, all met; 4 N/A by scope → capped at L1+ (scope-capped)`). Don't let a narrow utility wear a full-L2 badge, and don't flatten a well-built one to L1 either.
 5. **Quote evidence in your notes** — when you write a strength bullet, you should be able to point to the exact line in the spec. Keep these notes alongside the scoring; they are the raw material for the report.
 
 ### Phase 5 — Roll up to a suite-level score
 
-The suite level is **not the average** — it follows the anchor-agent rule (see `scoring_rubric.md`). State the rollup logic explicitly in the executive summary: "anchor agents X, Y at L2; supporting agents at L1; suite sits between L1 and L2".
+The suite level is **not the average**. The rollup method is a **confirmed clarifying question, not an assumption** — you must have asked it in Phase 3 (anchor prefilled as default; equal-weight when the agents are co-equal peers with no orchestrator). Apply whichever policy the user confirmed, per `scoring_rubric.md`, and **state it explicitly** in the executive summary — e.g. "anchor agents X, Y at L2; supporting agents at L1; suite sits between L1 and L2", or "equal-weight per user instruction — all six skills counted equally". Never switch rollup policy silently between runs; that is exactly what makes two reports of the same suite disagree.
 
 ### Phase 6 — Generate the HTML report
 
