@@ -60,7 +60,11 @@ Ask up front, before reading the agents in depth:
 - **Suite name** — what should the report be titled? (e.g. "<Client> BA Agents", "<Client> QA Suite")
 - **Target path** — confirm the folder / files being assessed.
 - **Author** — whose name goes on the report?
-- **Anchor agents** — if the suite has many agents, which one or two are doing the load-bearing work? (Used in the executive-summary rollup.)
+- **Rollup policy (always ask — required).** This is the #1 cause of two reports of the same suite disagreeing, so never assume it. Ask whether to roll up by:
+  - **Anchor** (prefill as default) — which one or two agents are load-bearing? The suite sits at their level, tempered by siblings.
+  - **Equal-weight** — the agents are co-equal peers with no orchestrator; count every agent the same, no anchor privileging.
+
+  Record the chosen policy and echo it verbatim in the executive summary ("rollup: equal-weight per user instruction" / "rollup: anchored at L2 by `orchestrator`"). See `scoring_rubric.md` → *Suite-level rollup*.
 - **Out-of-scope categories** — anything the user explicitly does *not* want scored (e.g. "Category 3 is handled by client review, mark N/A").
 
 ## Question style
